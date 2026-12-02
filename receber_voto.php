@@ -9,6 +9,16 @@ $dados = json_decode($linha, true);
 $numero = $dados["numero"];
 $statusVoto = $dados["voto"];
 
+function votar($statusVoto, $pdo, ?int $idCandidato)
+{
+    $stmtVoto = $pdo->prepare("INSERT INTO voto (id_candidato, status) VALUES (:id, :statusVoto)");
+    $stmtVoto->execute(array(
+        ":id" => $idCandidato,
+        ":statusVoto" => $statusVoto
+    ));
+}
+
+
 if ($dados["voto"] === "VALIDO") {
     $stmtCandidato = $pdo->prepare("SELECT * FROM candidato WHERE numero = :numero");
     $stmtCandidato->execute(array(
@@ -19,14 +29,9 @@ if ($dados["voto"] === "VALIDO") {
     if ($stmtCandidato->rowCount() > 0) {
         $resultCandidato = $stmtCandidato->fetch(PDO::FETCH_ASSOC);
         $resultCandidato = new Candidato(...$resultCandidato);
-        http_response_code(201);
         echo json_encode($resultCandidato);
-
-        $stmtVoto = $pdo->prepare("INSERT INTO voto (id_candidato, status) VALUES (:id, :statusVoto)");
-        $stmtVoto->execute(array(
-            ":id" => $resultCandidato->id,
-            ":statusVoto" => $statusVoto
-        ));
+        http_response_code(201);
+        votar($statusVoto, $pdo,  $resultCandidato->id);
     } else {
         echo json_encode(array(
             "status" => "erro"
@@ -34,17 +39,10 @@ if ($dados["voto"] === "VALIDO") {
     }
 }
 if ($dados["voto"] === "BRANCO") {
-    $stmtVoto = $pdo->prepare("INSERT INTO voto (id_candidato, status) VALUES (:id, :statusVoto)");
-    $stmtVoto->execute(array(
-        ":id" => $resultCandidato->id,
-        ":statusVoto" => $statusVoto
-    ));
+    votar($statusVoto, $pdo,  null);
+    http_response_code(201);
 };
 if ($dados["voto"] === "NULO") {
-    $stmtVoto = $pdo->prepare("INSERT INTO voto (id_candidato, status) VALUES (:id, :statusVoto)");
-    $stmtVoto->execute(array(
-        ":id" => $resultCandidato->id,
-        ":statusVoto" => $statusVoto
-    ));
+    votar($statusVoto, $pdo,  null);
+    http_response_code(201);
 };
-
