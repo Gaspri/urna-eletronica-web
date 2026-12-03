@@ -11,11 +11,26 @@ $statusVoto = $dados["voto"];
 
 function votar($statusVoto, $pdo, ?int $idCandidato)
 {
-    $stmtVoto = $pdo->prepare("INSERT INTO voto (id_candidato, status) VALUES (:id, :statusVoto)");
-    $stmtVoto->execute(array(
-        ":id" => $idCandidato,
-        ":statusVoto" => $statusVoto
-    ));
+    try {
+        $stmtVoto = $pdo->prepare("INSERT INTO voto (id_candidato, status) VALUES (:id, :statusVoto)");
+        $stmtVoto->execute(array(
+            ":id" => $idCandidato,
+            ":statusVoto" => $statusVoto
+        ));
+        return true;
+    } catch (PDOException) {
+
+        return false;
+    }
+}
+
+function gravacaoSucessoErro($statusVoto, $pdo)
+{
+    if (votar($statusVoto, $pdo, null)) {
+        http_response_code(201);
+    } else {
+        http_response_code(500);
+    }
 }
 
 
@@ -29,20 +44,23 @@ if ($dados["voto"] === "VALIDO") {
     if ($stmtCandidato->rowCount() > 0) {
         $resultCandidato = $stmtCandidato->fetch(PDO::FETCH_ASSOC);
         $resultCandidato = new Candidato(...$resultCandidato);
-        echo json_encode($resultCandidato);
-        http_response_code(201);
-        votar($statusVoto, $pdo,  $resultCandidato->id);
+        if (votar($statusVoto, $pdo,  $resultCandidato->id)) {
+            echo json_encode($resultCandidato);
+            http_response_code(201);
+        } else {
+            http_response_code(500);
+        }
     } else {
         echo json_encode(array(
             "status" => "erro"
         ));
+        http_response_code(404);
     }
 }
 if ($dados["voto"] === "BRANCO") {
-    votar($statusVoto, $pdo,  null);
-    http_response_code(201);
-};
+    gravacaoSucessoErro($statusVoto, $pdo);
+}
+
 if ($dados["voto"] === "NULO") {
-    votar($statusVoto, $pdo,  null);
-    http_response_code(201);
-};
+    gravacaoSucessoErro($statusVoto, $pdo);
+}
