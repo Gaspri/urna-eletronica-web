@@ -10,6 +10,7 @@ const dadosNulo = document.querySelector(".detalhes-errado");
 const divFoto = document.querySelector(".foto-candidato");
 const foto = document.querySelector(".img-candidato");
 const espacoErro = document.querySelector(".espacoErro");
+const erroConfirma = document.querySelector(".erroConfirma");
 const fim = document.querySelector(".display-Fim");
 const display = document.querySelector("#display");
 const audioConfirma = document.querySelector(".audio-confirma");
@@ -40,7 +41,7 @@ function votoNulo() {
 }
 
 function confirma() {
-  btnConfirm.addEventListener("click", () => {
+  btnConfirm.addEventListener("click", async () => {
     if (voto === "invalido") {
       return;
     }
@@ -52,18 +53,17 @@ function confirma() {
     }
     statusVoto = true;
 
-    fetch(`receber_voto.php`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json; charset=UTF-8" },
-      body: JSON.stringify({
-        numero,
-        voto,
-      }),
-    });
-
-    fim.classList.remove("oculto");
-    display.classList.add("oculto");
-    audioConfirma.play();
+    try {
+      erroConfirma.classList.add("oculto");
+      await votar(numero, voto);
+      fim.classList.remove("oculto");
+      display.classList.add("oculto");
+      audioConfirma.play();
+    } catch (error) {
+      erroConfirma.classList.remove("oculto");
+      erroConfirma.textContent = "Problemas Técnicos! Verifique sua Conexão!";
+      statusVoto = false;
+    }
   });
 }
 
@@ -136,6 +136,7 @@ corrige.forEach((element) => {
     voto = "";
     abortar();
     limpar();
+    erroConfirma.classList.add("oculto");
   });
 });
 

@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Urna Eletrônica</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./Css/style.css">
 </head>
 
 <body>
@@ -22,7 +22,7 @@
         </div>
 
         <!-- Dados do Candidato (Aparecem via JS) -->
-
+        <p class="erroConfirma oculto"></p>
         <div class="espacoErro oculto">
 
         </div>
@@ -44,7 +44,12 @@
       <div class="foto-candidato oculto">
         <img class="img-candidato" src="" alt=""> <!-- Imagem do candidato renderizada dinamicamente -->
       </div>
+
+
+
+
     </div>
+
 
     <div class="display-Fim oculto">
       <h1>FIM</h1>
@@ -69,8 +74,9 @@
       <input class="btn-confirma" type="button" value="CONFIRMA" />
     </div>
   </div>
-
+  <script src="./api.js"></script>
   <script src="./script.js"></script>
+
 </body>
 
 </html>
