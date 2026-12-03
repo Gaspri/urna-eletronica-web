@@ -11,7 +11,29 @@ async function votar(numero, voto) {
     if (!response.ok) {
       throw new Error("Erro na requisição");
     }
-    
+  } catch (erro) {
+    console.error(erro);
+    throw erro;
+  }
+}
+
+async function buscarCandidato(numero, signal) {
+  try {
+    const response = await fetch(`buscar_candidato.php?numero=${numero}`, {
+      method: "GET",
+      signal: signal,
+    });
+
+    if (response.status === 404) {
+      return { status: null };
+    }
+
+    if (!response.ok) {
+      throw new Error(`HTTP erro! ${response.status}`);
+    }
+    return await response.json();
+
+
   } catch (erro) {
     console.error(erro);
     throw erro;

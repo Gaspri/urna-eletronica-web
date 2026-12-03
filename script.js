@@ -70,7 +70,7 @@ function confirma() {
 ocultar();
 
 button.forEach((element) => {
-  element.addEventListener("click", () => {
+  element.addEventListener("click", async () => {
     if (statusVoto) {
       return;
     }
@@ -87,39 +87,27 @@ button.forEach((element) => {
       if (digito.length === contador) {
         // VERIFICAÇÃO SE JÁ DIGITOU O NUMERO CERTO
 
-        fetch(`buscar_candidato.php?numero=${numero}`, {
-          signal: controller.signal,
-        })
-          .then((response) => {
-            if (response.status === 404) {
-              return { status: "erro" };
-            }
+        try {
+          const candidato = await buscarCandidato(numero, controller.signal);
 
-            if (!response.ok) {
-              throw new Error(`HTTP erro! ${response.status}`);
-            }
-            return response.json();
-          })
-          .then((candidato) => {
-            if (candidato.status === "erro") {
-              votoNulo();
-            } else {
-              nome.textContent = candidato.nome;
-              partido.textContent = candidato.partido;
-              foto.alt = candidato.nome;
-              foto.src = "assets/" + candidato.foto;
-              voto = "VALIDO";
-              mostrar();
-            }
-          })
-          .catch((erro) => {
-            if (erro.name === "AbortError") {
-            } else {
-              espacoErro.classList.remove("oculto");
-              espacoErro.textContent =
-                "Problemas Técnicos! Verifique sua Conexão!";
-            }
-          });
+          if (candidato.status === null) {
+            votoNulo();
+          } else {
+            nome.textContent = candidato.nome;
+            partido.textContent = candidato.partido;
+            foto.alt = candidato.nome;
+            foto.src = "assets/" + candidato.foto;
+            voto = "VALIDO";
+            mostrar();
+          }
+        } catch (erro) {
+          if (erro.name === "AbortError") {
+          } else {
+            espacoErro.classList.remove("oculto");
+            espacoErro.textContent =
+              "Problemas Técnicos! Verifique sua Conexão!";
+          }
+        }
       } else if (digito.length !== contador) {
         voto = "invalido";
       }
