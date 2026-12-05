@@ -120,6 +120,33 @@ ALTER TABLE `voto`
 ALTER TABLE `voto`
   ADD CONSTRAINT `voto_ibfk_1` FOREIGN KEY (`id_eleitor`) REFERENCES `eleitor` (`id`),
   ADD CONSTRAINT `voto_ibfk_2` FOREIGN KEY (`id_candidato`) REFERENCES `candidato` (`id`);
+
+  CREATE TABLE `token` (
+  `id` int(11) NOT NULL,
+  `codigo` varchar(10) NOT NULL,
+  `status` enum('livre','usado') NOT NULL DEFAULT 'livre'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Índices para tabelas despejadas
+--
+
+--
+-- Índices de tabela `token`
+--
+ALTER TABLE `token`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `codigo` (`codigo`);
+
+--
+-- AUTO_INCREMENT para tabelas despejadas
+--
+
+--
+-- AUTO_INCREMENT de tabela `token`
+--
+ALTER TABLE `token`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
