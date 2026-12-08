@@ -1,7 +1,11 @@
 <?php
 
-require_once "./src/conexao.php";
+if (PHP_SAPI !== "cli") {
+    http_response_code(403);
+    exit('Acesso negado.');
+}
 
+require_once "./src/conexao.php";
 
 $quantidadeEleitores = 10;
 
