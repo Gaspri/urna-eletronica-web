@@ -14,6 +14,8 @@ const erroConfirma = document.querySelector(".erroConfirma");
 const fim = document.querySelector(".display-Fim");
 const display = document.querySelector("#display");
 const audioConfirma = document.querySelector(".audio-confirma");
+
+
 let controller;
 let numero = "";
 let voto = "";

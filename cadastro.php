@@ -26,7 +26,7 @@
 
 
         <div class="button">
-            <button type="button" class="Validar-token">
+            <button type="button" class="validar-token">
                 Votar
             </button>
 
@@ -38,7 +38,9 @@
 
     </main>
 
-    <script src="./script.js"></script>
+    <script src="./api.js"></script>
+    <script src="./cadastro.js"></script>
+
 </body>
 
 

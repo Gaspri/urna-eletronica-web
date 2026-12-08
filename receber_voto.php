@@ -1,4 +1,13 @@
 <?php
+session_start();
+
+
+if (isset($_SESSION['token'])) {
+    $token = $_SESSION['token'];
+} else {
+    http_response_code(401);
+    exit();
+}
 
 header('Content-Type: application/json; charset=utf-8');
 require_once "./src/conexao.php";
@@ -9,7 +18,7 @@ $linha = file_get_contents('php://input');
 $dados = json_decode($linha, true);
 $numero = $dados["numero"];
 $statusVoto = $dados["voto"];
-$token = $dados["token"];
+
 
 
 

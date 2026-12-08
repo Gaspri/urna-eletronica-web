@@ -1,4 +1,6 @@
 <?php
+session_start();
+unset($_SESSION['token']);
 
 header('Content-Type: application/json; charset=utf-8');
 require_once "./src/conexao.php";
@@ -20,6 +22,7 @@ $resultStmtToken = $stmtToken->fetch(PDO::FETCH_ASSOC);
 
 if ($resultStmtToken) {
     if ($resultStmtToken['status'] === "livre") {
+        $_SESSION['token'] = $token;
         http_response_code(200);
     } else {
         http_response_code(409);

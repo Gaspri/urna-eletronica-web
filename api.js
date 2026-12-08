@@ -32,10 +32,19 @@ async function buscarCandidato(numero, signal) {
       throw new Error(`HTTP erro! ${response.status}`);
     }
     return await response.json();
-
-
   } catch (erro) {
     console.error(erro);
     throw erro;
   }
+}
+
+async function validarToken(token) {
+  const response = await fetch(`valida_token.php`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({
+      token,
+    }),
+  });
+  return response.status;
 }
