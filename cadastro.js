@@ -11,6 +11,7 @@ btnToken.addEventListener("click", async () => {
     if (status === 200) {
       window.location.href = "index.php";
     } else if (status === 404) {
+      erro.textContent = "Token inválido !";
       erro.classList.remove("oculto");
     } else if (status === 409) {
       erro.textContent = "Token já utilizado !";
