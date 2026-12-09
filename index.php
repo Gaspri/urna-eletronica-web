@@ -14,7 +14,7 @@
     <div id="display">
       <div class="info">
         <p class="rotulo">SEU VOTO VAI PARA</p>
-        <h2 class="cargo">PRESIDENTE</h2>
+        <h2 class="cargo">PREFEITO</h2>
 
         <div class="caixas-num">
           <span class="digito"></span>
