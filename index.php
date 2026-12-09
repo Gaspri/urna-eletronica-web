@@ -1,3 +1,13 @@
+<?php
+session_start();
+
+if (isset($_SESSION['token'])) {
+} else {
+  header("location: cadastro.php");
+  exit();
+};
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
