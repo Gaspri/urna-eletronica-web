@@ -11,4 +11,4 @@ Projeto de urna eletrônica para estudo e demonstração. A aplicação registra
 ## Capturas de tela
 
 ![Tela de cadastro](docs/srceenshots/TelaCadastro.png)
-![Tela da urna](docs/srceenshots/telaUrna.png.png)
+![Tela da urna](docs/srceenshots/telaUrna.png)
