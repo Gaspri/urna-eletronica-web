@@ -1,0 +1,9 @@
+# Urna Digital
+
+Projeto de urna eletrônica para estudo e demonstração. A aplicação registra votos e usa tokens de uso único para autorizar a votação.
+
+## Requisitos
+
+- PHP 8 ou superior
+- MySQL
+- Servidor web com suporte a PHP
